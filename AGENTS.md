@@ -57,16 +57,31 @@
 
 
 
+## 坑库闭环
+
+
+
+- 开工前:`python tools/pitfall.py list --scope project:blender-tips`
+
+- 踩坑时:`python tools/pitfall.py log --expected "..." --actual "..." --cause "..." --detect "..." --scope project:blender-tips`
+
+- 排查时:`python tools/pitfall.py search --query "症状关键词"`(同时搜坑页、旧库 171 条、inbox)
+
+- 收尾:`python tools/pitfall.py inbox` → `python tools/pitfall.py promote --index 0 --id docs.pitfalls.xxx --title "..." --applies-to docs.architecture --write`
+
+- 命中计数:`python tools/pitfall.py hit --id docs.pitfalls.xxx --kind adopted`(exposure/adopted/incident/false-positive)
+
 ## 详细规则(按需 @引用)
 
 
 
+- **系统使用总览（先读）**：@docs/系统使用总览.md
 - @docs/技巧速查.md
 - **全量坑库（171 条）**：@rules/坑库.md
 - **2026-11-18 之前的基线 / 订正记录**：@rules/订正日志.md
 
 ## 当前规模
 
-- 页面：112（critical=0）
-- 按 type：explanation=66, how-to=44, reference=2
+- 页面：117（critical=0）
+- 按 type：explanation=66, how-to=49, reference=2
 - 词表版本：2.9.1
