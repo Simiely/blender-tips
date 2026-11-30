@@ -56,6 +56,8 @@ related: []
 | [输出路径与序列帧输出规范](../输出路径与序列帧输出规范.md) | note | active | @simiely | normal | `docs/输出路径与序列帧输出规范.md` |
 | [水晶色散材质（四玻璃加色 + 光程深度切换 + 噪波控粗糙度）](../水晶色散材质.md) | note | active | @simiely | normal | `docs/水晶色散材质.md` |
 | [速度驱动灯光亮度 · Blender 5.2](../速度驱动灯光亮度.md) | note | active | @simiely | normal | `docs/速度驱动灯光亮度.md` |
+| [系统使用总览](../系统使用总览.md) | standard | active | @simiely | normal | `tools/pitfall.py` |
+| [新对话开场提示词](../新对话开场提示词.md) | standard | active | @simiely | normal | `tasks/_template.md` |
 | [体积光柱羽化系统(Blender 5.2)](../体积光柱羽化系统.md) | note | active | @simiely | normal | `docs/体积光柱羽化系统.md` |
 | [天空太阳控制驱动 · Blender 5.2](../天空太阳高度驱动.md) | note | active | @simiely | normal | `docs/天空太阳高度驱动.md` |
 | [贴面细节光：小面光 + 渐变画高光](../贴面细节光.md) | note | active | @simiely | normal | `docs/贴面细节光.md` |
@@ -144,6 +146,14 @@ related: []
 | [验证器判据用了「绝对值 / 全场景口径」⇒ 必然误报或串扰(两个同源实例)](../问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md) | note | active | @simiely | normal | `docs/问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md` |
 | [改名一个参数,却把 7 盏灯的驱动改成了「静默失效」(漏扫 `data.node_tree` 层)](../问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md) | note | active | @simiely | normal | `docs/问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md` |
 | [连续下雪(几何节点)想做到真实雪速 + 贴地循环 + 无半空消失](../问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md) | note | active | @simiely | normal | `docs/问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md` |
+
+## Pitfalls
+
+| 坑 | severity | 症状 | applies_to | status |
+|---|---|---|---|---|
+| [文件级 operator 会卸载当前会话](../pitfalls/bridge-file-operator.md) | critical | 桥超时后 Blender 无响应，未存盘改动全部丢失。 | `docs.architecture` | active |
+| [依赖图未重算（读到旧值）](../pitfalls/cache-stale.md) | high | 改动后在同一次请求里立刻读取，拿到的还是旧值。 | `docs.qu-dong-can-shu-hua-cai-zhi-wei-hu`, `docs.architecture` | active |
+| [中文名子串匹配不可靠](../pitfalls/chinese-name-match.md) | high | 按名字筛对象漏掉目标，或误报“那个对象已不存在”。 | `docs.kong-wu-ti-shou-lian-qing-li`, `docs.3dsmax-dao-ru-chang-jing-qing-li-yu-zhou-xin-xiu-fu` | active |
 
 ## 全部页面
 
@@ -242,6 +252,9 @@ related: []
 | `docs.li-zi-xi-tong-li-hua-pen-she-fang-an` | [粒子系统礼花喷射方案（金纸礼花/Confetti Cannon）](../粒子系统礼花喷射方案.md) | how-to | note | active |
 | `docs.mian-guang-jian-bian-fa-guang-mian` | [面光渐变发光面：用 Parametric 画光带](../面光渐变发光面.md) | how-to | note | active |
 | `docs.parameter-popup-door-system` | [参数化弹出门与角色控制系统（单控制器驱动多子树、门旋转 + 角色位移）](../参数化弹出门与角色控制系统.md) | how-to | note | active |
+| `docs.pitfalls.bridge-file-operator` | [文件级 operator 会卸载当前会话](../pitfalls/bridge-file-operator.md) | how-to | pitfall | active |
+| `docs.pitfalls.cache-stale` | [依赖图未重算（读到旧值）](../pitfalls/cache-stale.md) | how-to | pitfall | active |
+| `docs.pitfalls.chinese-name-match` | [中文名子串匹配不可靠](../pitfalls/chinese-name-match.md) | how-to | pitfall | active |
 | `docs.problem-index` | [问题记录索引（一坑一篇）](../问题记录/索引.md) | reference | index | active |
 | `docs.qu-dong-can-shu-hua-cai-zhi-wei-hu` | [驱动参数化材质维护:引用体检 · 改写收敛 · 改名换轴](../驱动参数化材质维护.md) | how-to | note | active |
 | `docs.qu-dong-shi-shang-xia-fu-dong-zao-sheng-xi-tong` | [驱动式上下浮动噪声系统(Blender 5.2)](../驱动式上下浮动噪声系统.md) | how-to | note | active |
@@ -251,6 +264,8 @@ related: []
 | `docs.shu-chu-lu-jing-yu-xu-lie-zhen-shu-chu-gui-fan` | [输出路径与序列帧输出规范](../输出路径与序列帧输出规范.md) | how-to | note | active |
 | `docs.shui-jing-se-san-cai-zhi` | [水晶色散材质（四玻璃加色 + 光程深度切换 + 噪波控粗糙度）](../水晶色散材质.md) | how-to | note | active |
 | `docs.su-du-qu-dong-deng-guang-liang-du` | [速度驱动灯光亮度 · Blender 5.2](../速度驱动灯光亮度.md) | how-to | note | active |
+| `docs.system-guide` | [系统使用总览](../系统使用总览.md) | how-to | standard | active |
+| `docs.task-kickoff-prompt` | [新对话开场提示词](../新对话开场提示词.md) | how-to | standard | active |
 | `docs.ti-ji-guang-zhu-yu-hua-xi-tong` | [体积光柱羽化系统(Blender 5.2)](../体积光柱羽化系统.md) | how-to | note | active |
 | `docs.tian-kong-tai-yang-gao-du-qu-dong` | [天空太阳控制驱动 · Blender 5.2](../天空太阳高度驱动.md) | how-to | note | active |
 | `docs.tie-mian-xi-jie-guang` | [贴面细节光：小面光 + 渐变画高光](../贴面细节光.md) | how-to | note | active |
