@@ -6,3 +6,6 @@ __pycache__/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# task locks (machine-local, never sync)
+tasks/.locks/

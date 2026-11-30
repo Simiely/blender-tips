@@ -1,10 +1,10 @@
 # Blender 5.x 技巧速查
 
-
-
 > 日常 Blender 踩坑与可复用技巧的速查手册,按主题索引。
 
 > 遵循 knowledge-base [单项目规范](https://github.com/Simiely/knowledge-base/tree/main/模板库/单项目规范)。
+
+> Agent 与新手先读：[系统使用总览](docs/系统使用总览.md)。
 
 
 
