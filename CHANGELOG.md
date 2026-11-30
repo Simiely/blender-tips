@@ -1,5 +1,14 @@
 # CHANGELOG.md
 
+## v1.44.0 · 2026-11-30（任务 / 知识系统接入）
+
+- **repo-kit 2.9.1 → 2.10.0，规范 2.1.5 → 3.0.0**：坑模型 v2、任务系统、知识系统工具
+- **坑库**：新增 3 条正式 `kind: pitfall` 页 + `metrics/pitfalls.json`；旧库 171 条保留为 legacy，`pitfall.py search` 可覆盖
+- **任务系统**：`tasks/` + `tools/task.py` + `docs/系统使用总览.md` + `docs/新对话开场提示词.md`；`release/done` 可跑 `tasks/config.json` 的检查
+- **知识系统**：`tools/knowledge.py` + `dashboard.html`；引用计数按 `(项目, 任务/文件)` 去重
+- **CI / 可移植**：`pull_request.paths` 补 `rules/**`、`metrics/**`；`.gitignore` 排除 `tasks/.locks/`
+- 验收：`REPO CHECK` PASS（117 页，ERROR=0 / WARN=0）、`GENERATE CHECK` PASS、`KIT LOCK` PASS（2.10.0 / spec=3.0.0）
+
 ## v1.43.0 · 2026-11-24（机器层升级）
 
 - **repo-kit 2.7.0 → 2.9.1，规范 2.1.3 → 2.1.5**：走安装器更新 `check_repo.py`、`generate.py`、`frontmatter.schema.json`、`update-repo-kit.ps1` 与 `schema/kit.lock.json`
