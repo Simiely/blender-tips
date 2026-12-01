@@ -109,6 +109,33 @@ def replace_section(body: str, heading: str, content: str) -> str:
     return body[:start] + "\n\n" + content.strip() + "\n\n" + body[end:]
 
 
+def commit_hint(task_path: Path, task_id: str) -> str:
+    """任务文件在 git 仓库内就给提交命令；工作区级 tasks/ 不在仓库里就说明无需提交。"""
+    try:
+        proc = subprocess.run(["git", "-C", str(task_path.parent), "rev-parse", "--show-toplevel"],
+                              capture_output=True, text=True)
+    except OSError:
+        proc = None
+    if proc is not None and proc.returncode == 0:
+        try:
+            rel = task_path.resolve().relative_to(Path(proc.stdout.strip()).resolve()).as_posix()
+        except ValueError:
+            rel = ""
+        if rel:
+            return f"接下来：git add {rel} && git commit -m 'claim {task_id}'"
+    return "tasks/ 不在 git 仓库内：交接以任务文件为准，无需提交。"
+
+
+def close_next_step(body: str, owner: str) -> str:
+    """done 收尾：旧「下一步」搬进交接日志，再写终态，避免任务文件自相矛盾。"""
+    old = " ".join(section(body, "# 唯一下一步").split())
+    if old:
+        handoff = section(body, "# 交接日志")
+        note = f"- {now()} {owner or '-'}：done；完成前下一步：{old}"
+        body = replace_section(body, "# 交接日志", (handoff + "\n" + note).strip())
+    return replace_section(body, "# 唯一下一步", "无（任务已完成）。")
+
+
 def next_id(root: Path) -> str:
     stamp = datetime.now().strftime("%Y%m%d")
     used = []
@@ -172,6 +199,8 @@ def cmd_list(args) -> int:
         fm = task["fm"]
         print(f"{str(fm.get('id', '')):<16} {str(fm.get('status', '')):<9} "
               f"{str(fm.get('owner') or '-'):<12} {str(fm.get('priority', '')):<9} {fm.get('title', '')}")
+        if str(fm.get("status") or "") == "done":
+            continue
         nxt = section(task["body"], "# 唯一下一步").splitlines()
         if nxt:
             print(f"  下一步：{nxt[0].strip()}")
@@ -235,7 +264,7 @@ def cmd_claim(args) -> int:
     fm["updated_at"] = now()
     write_page(task["path"], fm, task["body"])
     print(f"CLAIMED {args.id} by {args.owner}")
-    print(f"接下来：git add {task['path']} && git commit -m 'claim {args.id}' && git push")
+    print(commit_hint(task["path"], args.id))
     return 0
 
 
@@ -347,7 +376,7 @@ def cmd_done(args) -> int:
     else:
         print("WARN: 已跳过 release_checks（仅限检查本身故障时使用）")
     fm = task["fm"]
-    body = task["body"]
+    body = close_next_step(task["body"], str(fm.get("owner") or ""))
     evidence = section(body, "# 证据")
     evidence = (evidence + "\n- " + args.evidence).strip()
     body = replace_section(body, "# 证据", evidence)
@@ -456,7 +485,7 @@ def cmd_index(args) -> int:
         lines += ["| 项目 | ID | 标题 | 优先级 | 下一步 |", "|---|---|---|---|---|"]
         for name, task in subset:
             fm = task["fm"]
-            nxt = (section(task["body"], "# 唯一下一步").splitlines() or [""])[0].strip()
+            nxt = "" if status == "done" else (section(task["body"], "# 唯一下一步").splitlines() or [""])[0].strip()
             nxt = nxt.replace("|", "\\|")
             lines.append(f"| {name} | {fm.get('id', '')} | {fm.get('title', '')} | "
                          f"{fm.get('priority', '')} | {nxt} |")
