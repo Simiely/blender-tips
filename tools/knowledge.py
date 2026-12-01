@@ -29,7 +29,7 @@ except ImportError:  # pragma: no cover
 ROOT = Path(__file__).resolve().parent.parent
 KID_RE = re.compile(r"^K-\d{3,}$")
 WIKI_RE = re.compile(r"\[\[(K-\d{3,})(?:\|[^\]]+)?\]\]")
-SKIP_DIRS = {".git", ".locks", "__pycache__", "_归档", "node_modules"}
+SKIP_DIRS = {".git", ".locks", "__pycache__", "_归档", "node_modules", "模板库", "tasks"}
 
 
 def read_page(path: Path) -> tuple[dict, str]:
