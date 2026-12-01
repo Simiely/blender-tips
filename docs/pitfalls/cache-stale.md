@@ -45,6 +45,8 @@ related: []
 
 `update_tag()` → `view_layer.update()` → `evaluated_get(dg)` 后重读，值应与改动一致。
 
+机制与通用判据见 [[K-0001]]；本条只保留本项目的触发条件与症状。
+
 ## 修复
 
 - 默认跨请求验证。
