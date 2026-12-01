@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## v1.45.0 · 2026-12-01（新增两个 Agent Skill：参考图对齐 / 岩石星球材质）
+
+- **新增 `blender-reference-alignment`**：80mm 透视相机 + 参考图像素测量 + 距离/位移解算；含 `measure_reference.py`、`solve_alignment.py`、`apply_alignment.py` 与实测案例。关键结论：`80 的相机` 是 80mm 镜头不是 `ortho_scale=80`；验证球体轮廓必须用角半径公式，不能用包围盒角点。
+- **新增 `blender-rocky-planet-material`**：Object 坐标三维程序化岩石材质，双 Voronoi 坑洞 + Ridged 地形 + 三级 Bump 串联；22 个控制器参数（`01`–`22` 前缀）与 31 个驱动；推荐细节层数 **1**（远处观看与 63 差异很小），含 `apply_recommended.py` / `dump_params.py`。
+- 文档：两项均随 skill 自带 `references/`；skills/README 与根 README 的 Agent Skills 表已同步；本版暂不新增编号主题页。
+- 验收：`skills/README.md` 清单与目录一致；两个 SKILL.md 通过仓库技能契约检查（待跑 `REPO CHECK` / `GENERATE CHECK` 确认）。
+
 ## v1.44.1 · 2026-12-01（引用与链接修复）
 
 - 知识引用扫描跳过 `模板库` 与 `tasks`，避免模板示例和任务计划被算成真实引用

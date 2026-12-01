@@ -108,6 +108,8 @@
 | [blender-post-glare-glow](skills/blender-post-glare-glow/) | [文档](docs/合成器后期辉光-Glare.md) / [脚本](scripts/post-glare-glow/) |
 | [blender-gn-bubble-emitter](skills/blender-gn-bubble-emitter/) | [文档](docs/几何节点泡泡发射系统.md) / [脚本](scripts/geometry-node-bubble-emitter/) |
 | [blender-parameter-popup-door](skills/blender-parameter-popup-door/) | [文档](docs/参数化弹出门与角色控制系统.md) / [脚本](scripts/parameter-popup-door/) |
+| [blender-reference-alignment](skills/blender-reference-alignment/) | — |
+| [blender-rocky-planet-material](skills/blender-rocky-planet-material/) | — |
 
 安装(拷到用户级 skill 目录)：`Copy-Item .\skills\* "$env:USERPROFILE\.workbuddy\skills\" -Recurse`，
 

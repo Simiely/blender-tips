@@ -41,9 +41,11 @@
 | `blender-vehicle-speed-brake` | **车速系统 + 结尾刹车**：速度曲线当唯一源 → 积分烘焙位移 → 轮角由位移派生（零滑移）→ 相机补偿钉住末帧构图；刹车「顿一下」靠起刹帧的**手柄斜率拐点**（减速度 1 帧内 −0.3→−7.4 m/s²，行程 32.4 cm）；车身点头拆成「曲线 × 强度」两个属性（一个属性不能既有关键帧又被驱动）。六个坑：**烘焙归一化不能依赖区间长度**、**自定义属性 min/max 会真的钳值**、世界坐标采样点不能跨帧复用、非等比 scale 的保距校验、轮眉间隙必须实测（−2.35° 归零） | [车辆速度驱动与刹车收尾](../docs/车辆速度驱动与刹车收尾.md) / [`../scripts/vehicle-speed-brake/`](../scripts/vehicle-speed-brake/) |
 | `blender-gn-bubble-emitter` | **几何节点泡泡发射系统**：从空对象发射球体泡泡，贴合网格圆形范围；出生帧门控、淡入淡出、下落随机消散、整体慢速倍率。★ `Instance on Points` 无 `Position` ⇒ 先 `Set Position`；★ 同 exec 改属性后必须 `update_tag()`；★ 实例核验走 `depsgraph.object_instances` | [几何节点泡泡发射系统](../docs/几何节点泡泡发射系统.md) / [`../scripts/geometry-node-bubble-emitter/`](../scripts/geometry-node-bubble-emitter/) |
 | `blender-parameter-popup-door` | **单控制器驱动多组门与角色弹出**：`弹出进度` 0–10 同步驱动 3点钟/10点钟两组门扇 Z 旋转与角色 Y 位移；先抓基线再写端点，弧度常量不套 `radians()`，另一方向角色 Y 递减要按实测方向核验 | [参数化弹出门与角色控制系统](../docs/参数化弹出门与角色控制系统.md) / [`../scripts/parameter-popup-door/`](../scripts/parameter-popup-door/) |
+| `blender-reference-alignment` | **按参考图对齐尺寸/位置**：80mm 透视相机 + 参考图像素测量；`d=r/sin(atan(R_px/f_px))` 解距离，x/y 由像素偏移反算；验证用角半径，不用包围盒角点 | 参考图径向测量 / 无独立文档 |
+| `blender-rocky-planet-material` | **三维程序化岩石星球材质**：Object 坐标 + 双 Voronoi 坑洞 + Ridged 地形 + 三级 Bump；22 个控制器参数（`01`–`22` 前缀），推荐细节层数 1；不用 UV，无极点拉伸 | 推荐参数 / 节点细节 / 无独立文档 |
 
-二十四个是**分层**关系：`blender-bridge-ops` 管「怎么把代码送进正在运行的 Blender」，
-其余十七个各管一件事（都走桥）：`blender-scene-cleanup` 清理、`blender-render-blackout-diagnose` 查画面不对、
+这些 skill 是**分层**关系：`blender-bridge-ops` 管「怎么把代码送进正在运行的 Blender」，
+其余多数各管一件事（都走桥）：`blender-scene-cleanup` 清理、`blender-render-blackout-diagnose` 查画面不对、
 `blender-overlap-difference` 去重叠、`blender-procedural-emission-material` 做程序化发光材质与控件、
 `blender-plane-procedural-material` 用平面验收材质、`blender-radial-pulse-material` 做径向距离场脉冲材质、
 `blender-inward-pulse-material` 做径向**内收多脉冲**材质（环数恒定的约束解算）、
