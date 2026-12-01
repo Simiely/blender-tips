@@ -286,6 +286,7 @@ def run_release_checks(root: Path, task: dict) -> tuple[list[str], list[str]]:
         if "{base_commit}" in command and not base_commit:
             return [f"命令需要 base_commit，但任务里为空：{command}"], outputs
         cmd = command.replace("{base_commit}", base_commit)
+        cmd = cmd.replace("{task_id}", str(task["fm"].get("id") or ""))
         try:
             proc = subprocess.run(cmd, cwd=root, shell=True, capture_output=True,
                                   text=True, timeout=timeout)
