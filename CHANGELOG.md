@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## v1.46.0 · 2026-12-01（新增双扫光控制 Skill）
+
+- **新增 `blender-sweep-light-control`**：两个球心空对象各带一盏面光，旋转空对象 Z 产生上/下扫光；把起步帧、结束帧、上下各自的起止角、变亮/变暗帧数、峰值亮度共 10 项做成 `扫光控制` 控制器参数。
+- 核心公式：旋转 `radians(a0+(a1-a0)*clamp01((frame-st)/(en-st)))`；亮度 `peak*clamp01((frame-st)/fi)*clamp01((en-frame)/fo)`。**变暗在结束帧归零**，修正了旧公式 `en+fo-frame` 导致的“结束后才暗”。
+- 含 `build_sweep_control.py` / `verify_sweep_control.py` 与实测案例；说明下缘弧角度选法（`-135°→-45°` 或 `-60°→-180°`）、空对象必须在球心、只转 Z、energy 驱动挂 `light.data` 等坑。
+- 索引：根 README / `skills/README.md` 的 Agent Skills 表已同步。
+- 验收：`REPO CHECK` PASS（117 页，ERROR=0 / WARN=0）、`GENERATE CHECK` PASS。
+
 ## v1.45.1 · 2026-12-01（岩石材质：粗糙度增益/偏移参数化）
 
 - `blender-rocky-planet-material`：用户手加的 `×0.35` / `+0.25` 粗糙度控制已参数化为 `23 表面｜粗糙度增益`（默认 0.35，0–10）与 `24 表面｜粗糙度偏移`（默认 0.25，−5–5），各挂 1 个驱动。

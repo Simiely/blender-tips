@@ -110,6 +110,7 @@
 | [blender-parameter-popup-door](skills/blender-parameter-popup-door/) | [文档](docs/参数化弹出门与角色控制系统.md) / [脚本](scripts/parameter-popup-door/) |
 | [blender-reference-alignment](skills/blender-reference-alignment/) | — |
 | [blender-rocky-planet-material](skills/blender-rocky-planet-material/) | — |
+| [blender-sweep-light-control](skills/blender-sweep-light-control/) | — |
 
 安装(拷到用户级 skill 目录)：`Copy-Item .\skills\* "$env:USERPROFILE\.workbuddy\skills\" -Recurse`，
 

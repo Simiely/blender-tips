@@ -43,6 +43,7 @@
 | `blender-parameter-popup-door` | **单控制器驱动多组门与角色弹出**：`弹出进度` 0–10 同步驱动 3点钟/10点钟两组门扇 Z 旋转与角色 Y 位移；先抓基线再写端点，弧度常量不套 `radians()`，另一方向角色 Y 递减要按实测方向核验 | [参数化弹出门与角色控制系统](../docs/参数化弹出门与角色控制系统.md) / [`../scripts/parameter-popup-door/`](../scripts/parameter-popup-door/) |
 | `blender-reference-alignment` | **按参考图对齐尺寸/位置**：80mm 透视相机 + 参考图像素测量；`d=r/sin(atan(R_px/f_px))` 解距离，x/y 由像素偏移反算；验证用角半径，不用包围盒角点 | 参考图径向测量 / 无独立文档 |
 | `blender-rocky-planet-material` | **三维程序化岩石星球材质**：Object 坐标 + 双 Voronoi 坑洞 + Ridged 地形 + 三级 Bump；24 个控制器参数（`01`–`24` 前缀）与 33 个驱动，含粗糙度增益/偏移；推荐细节层数 1；不用 UV，无极点拉伸 | 推荐参数 / 节点细节 / 无独立文档 |
+| `blender-sweep-light-control` | **双扫光时间/角度/亮度控制**：两个球心空对象各带一盏面光，Z 旋转扫光；10 个参数（起步/结束帧、上下起止角、变亮/变暗帧数、峰值亮度）；帧驱动而非死关键帧，变暗在结束帧归零 | 驱动表达式 / 角度选法 / 无独立文档 |
 
 这些 skill 是**分层**关系：`blender-bridge-ops` 管「怎么把代码送进正在运行的 Blender」，
 其余多数各管一件事（都走桥）：`blender-scene-cleanup` 清理、`blender-render-blackout-diagnose` 查画面不对、
