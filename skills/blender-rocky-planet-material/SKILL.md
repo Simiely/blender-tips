@@ -1,12 +1,11 @@
 ---
 name: blender-rocky-planet-material
-description: 在 Blender 5.x 中制作可参数化的岩石星球表面材质：三维程序化采样（不用 UV，避免极点拉伸）、多尺度 Voronoi 坑洞 + Ridged 地形 + 三级 Bump 串联，并把全部参数做成控制器自定义属性与驱动。当用户说「岩石星球」「岩石材质」「不要发光」「球面不要 UV 拉伸」「坑洞/裂纹/地形可调」「参数要能拖」时使用；含 22 个推荐参数、推荐细节层数 1、驱动与崩溃坑。
+description: 在 Blender 5.x 中制作可参数化的岩石星球表面材质：三维程序化采样（不用 UV，避免极点拉伸）、多尺度 Voronoi 坑洞 + Ridged 地形 + 三级 Bump 串联，并把全部参数做成控制器自定义属性与驱动。适用于岩石星球、陨石、暗色岩石球体等需要“可调、可复用、无 UV 变形”的程序化材质。
 agent_created: true
+version: 1.0.0
 ---
 
 # Blender 岩石星球材质
-
-传输层（本地 socket 桥、客户端封装、120s 上限、Blender 5.x API 坑）见 **`blender-bridge-ops`** skill。本 skill 只讲岩石星球材质本身。
 
 ## 适用场景
 
@@ -32,7 +31,7 @@ Texture Coordinate (Object)
   → Ridged Multifractal（Normalize 关闭）→ Map Range
   → 高度 = 坑洞×权重 + 地形×权重 → Map Range
   → 颜色：低/中/高三段 Mix
-  → Roughness：Map Range
+  → Roughness：Map Range → ×粗糙度增益 → +粗糙度偏移
   → Bump A（坑缘）→ Bump B（中频）→ Bump C（微观）→ Principled Normal
 ```
 
@@ -71,15 +70,17 @@ Texture Coordinate (Object)
 | 20 | 表面｜中频Bump距离 | 0.02 | Bump B |
 | 21 | 表面｜微观Bump强度 | 0.15 | Bump C |
 | 22 | 表面｜微观Bump距离 | 0.006 | Bump C |
+| 23 | 表面｜粗糙度增益 | 0.35 | 粗糙度 × 0.35 |
+| 24 | 表面｜粗糙度偏移 | 0.25 | 再 + 0.25；最终约 0.50–0.95 |
 
 > 这是用户确认的推荐值，不是理论默认值。`坑洞权重 10`、`粗糙度上限 2`、`坑缘宽度倍率 0.01` 都是刻意过驱。`细节层数 1` 适用于远处观看；近景特写再升到 8–12，63 只用于极限测试。
 
 ## 建库步骤
 
-1. 建 `CTRL_Rock` 空物体（`empty_display_type='CIRCLE'`），按推荐表创建 22 个自定义属性，带 `min/max/soft_min/soft_max`。
+1. 建 `CTRL_Rock` 空物体（`empty_display_type='CIRCLE'`），按推荐表创建 24 个自定义属性，带 `min/max/soft_min/soft_max`。
 2. 建节点组 `NG_RockyPlanet`，按“结构总览”连线；组输入用英文 socket 名（`pattern_scale`、`crater_large_scale` 等），控制器属性用中文键名。
 3. 建材质 `MAT_Globe_Rock`，只放 Group → Principled → Output，赋给目标网格。
-4. 给 Group 节点的 22 个输入加驱动：`SINGLE_PROP` 指向 `CTRL_Rock` 的 `["中文键名"]`；颜色驱动 4 个分量。
+4. 给 Group 节点的 22 个输入加驱动：`SINGLE_PROP` 指向 `CTRL_Rock` 的 `["中文键名"]`；颜色驱动 4 个分量。另给材质里 `RoughnessGain`（MULTIPLY）和 `RoughnessOffset`（ADD）的 B 输入各加 1 个驱动，默认 0.35 / 0.25。
 5. 完成后回读验证：改控制器属性 → `update_tag()` → 组输入同步。
 
 可运行 `scripts/apply_recommended.py` 把推荐值写入现有控制器；`scripts/dump_params.py` 读取当前值。

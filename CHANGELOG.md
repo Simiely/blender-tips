@@ -1,5 +1,12 @@
 # CHANGELOG.md
 
+## v1.45.1 · 2026-12-01（岩石材质：粗糙度增益/偏移参数化）
+
+- `blender-rocky-planet-material`：用户手加的 `×0.35` / `+0.25` 粗糙度控制已参数化为 `23 表面｜粗糙度增益`（默认 0.35，0–10）与 `24 表面｜粗糙度偏移`（默认 0.25，−5–5），各挂 1 个驱动。
+- 当前岩石材质共 24 个控制器属性、33 个驱动；最终粗糙度约 `MapRange(0.72–2.0) × 0.35 + 0.25 = 0.50–0.95`。
+- 同步更新 `apply_recommended.py`、`references/recommended-params.md`、`skills/README.md`；`dump_params.py` 自动读取新键。
+- 验收：`REPO CHECK` / `GENERATE CHECK` 待跑。
+
 ## v1.45.0 · 2026-12-01（新增两个 Agent Skill：参考图对齐 / 岩石星球材质）
 
 - **新增 `blender-reference-alignment`**：80mm 透视相机 + 参考图像素测量 + 距离/位移解算；含 `measure_reference.py`、`solve_alignment.py`、`apply_alignment.py` 与实测案例。关键结论：`80 的相机` 是 80mm 镜头不是 `ortho_scale=80`；验证球体轮廓必须用角半径公式，不能用包围盒角点。

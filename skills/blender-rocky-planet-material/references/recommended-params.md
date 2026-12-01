@@ -5,8 +5,8 @@
 - 目标：`CoreSphere`
 - 材质：`MAT_Globe_Rock`
 - 节点组：`NG_RockyPlanet`
-- 控制器：`CTRL_Rock`（22 个属性，带 `01 `–`22 ` 前缀）
-- 驱动：31 个（19 个 float + 3 个 RGBA × 4 分量）
+- 控制器：`CTRL_Rock`（24 个属性，带 `01 `–`24 ` 前缀）
+- 驱动：33 个（31 个节点组输入 + 2 个粗糙度 Math 输入；组内 19 个 float + 3 个 RGBA × 4 分量）
 
 ## 推荐值
 
@@ -16,6 +16,7 @@
 - `05 结构｜坑洞权重 = 10.0`：刻意过驱，让坑洞在高度中占主导。
 - `10 地形｜细节层数 = 1.0`：远处观看与 63 观感差异很小，推荐 1 以省着色开销；近景再升到 8–12。
 - `16 表面｜粗糙度上限 = 2.0`：超过常规 1，用于拉开高低处粗糙度。
+- `23 表面｜粗糙度增益 = 0.35`、`24 表面｜粗糙度偏移 = 0.25`：Map Range 后再做 `×0.35 +0.25`，最终约 0.50–0.95。
 
 ## 节点组内部固定值
 
@@ -38,6 +39,8 @@
 | ColorLowMid | MixRGB | `color_dark` → `color_mid`，Factor = height×2 clamp |
 | ColorMidHigh | MixRGB | 上一步 → `color_light`，Factor = (height−0.5)×2 clamp |
 | RoughnessMap | Map Range | 由高度驱动，To Min/Max = 控制器 |
+| RoughnessGain | Math | MULTIPLY，B = `23 表面｜粗糙度增益`（默认 0.35） |
+| RoughnessOffset | Math | ADD，B = `24 表面｜粗糙度偏移`（默认 0.25） |
 | MicroNoise | Noise | FBM，Detail 4，Roughness 0.7，Scale 由 `micro_scale` 驱动 |
 | BumpCrater | Bump | Strength/Distance = 控制器；Height = CraterRamp |
 | BumpTerrain | Bump | Normal 来自 BumpCrater；Height = TerrainMap |
@@ -65,4 +68,4 @@
 exec(open(r"<skill>/scripts/dump_params.py").read())
 ```
 
-确认 22 个属性齐全、31 个驱动有效、Group 节点 3 个材质节点。然后改任一属性并 `update_tag()`，看组输入是否同步。
+确认 24 个属性齐全、33 个驱动有效、Group 节点 3 个材质节点。然后改任一属性并 `update_tag()`，看组输入 / Math 输入是否同步。
