@@ -34,3 +34,5 @@ L.new(pos_field, s.inputs["Value"])
   - 凡 Sample Index / Sample Nearest Surface 采非 FLOAT 属性(Position/Color/INT…),**建节点第一行就设 data_type**
   - 探查脚本先 dump 节点接口,不猜 socket 名:`print([e.identifier for e in n.bl_rna.properties['data_type'].enum_items])`
   - "连线全对但结果错"类问题,用**二分测试**把可疑输出直接接到最简消费端(单点 Set Position)验证,半天能省下来
+
+机制与通用判据见 [[K-0065]]；本条只保留本项目的触发条件与症状。
