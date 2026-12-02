@@ -65,3 +65,5 @@ print("parent:", dup.parent.name if dup.parent else None)
 dup.data = part.data.copy()   # 断开共享
 # 然后重新同步这一套
 ```
+
+机制与通用判据见 [[K-0053]]；本条只保留本项目的触发条件与症状。

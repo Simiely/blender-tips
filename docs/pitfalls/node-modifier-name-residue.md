@@ -95,3 +95,5 @@ mod.node_group = ng
 - 先建同名再改名
 - 删除驱动器
 - 改 `Voxel Size` / `Resolution Mode` / `CloudCube.Size` 的 default
+
+机制与通用判据见 [[K-0054]]；本条只保留本项目的触发条件与症状。

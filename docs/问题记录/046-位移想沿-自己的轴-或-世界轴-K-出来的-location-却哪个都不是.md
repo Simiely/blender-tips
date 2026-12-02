@@ -24,3 +24,5 @@ related: []
   - 沿**世界轴**: 中间插一层"抵消旋转"的**世界对齐层**(静态父级填固定逆角 · 实测 0.000000;动态单轴父级挂 `Copy Rotation` invert · 0.000000),或直接用**世界空间约束**(无父级空对象 K 动画 + `Copy Location` with `owner_space/target_space='WORLD'`+`use_offset` · 实测含复合旋转也是 0.000000)
   - 不想改结构:`loc = d·(R_own @ AXIS)`(自身轴)/ `loc = d·(P_basis_rot⁻¹ @ AXIS)`(世界轴),**父级朝向是动画时必须逐帧 bake**(只 K 两端实测偏 7.07 单位)
 - 预防:凡"位移方向不对"的问题,先跑 `scripts/axis-space-motion/axis_report.py` 量三个夹角(父空间基底 vs 自身轴 / vs 世界轴,以及坐标基底是否随时间变),夹角为 0 的那一项就是"现状已经对"的方向,别瞎试(详见 docs/轴向位移-自身轴与世界轴.md)
+
+机制与通用判据见 [[K-0052]]；本条只保留本项目的触发条件与症状。
