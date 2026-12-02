@@ -23,6 +23,14 @@ related: []
 | `docs.architecture` | [文件级 operator 会卸载当前会话](../pitfalls/bridge-file-operator.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/bridge-file-operator.md` |
 | `docs.architecture` | [依赖图未重算（读到旧值）](../pitfalls/cache-stale.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/cache-stale.md` |
 | `docs.geometry-node-bubble-emitter` | [几何节点流体粒子云（大云循环平移 + 固定网格裁剪 + 边界噪波 + 曲线流动）](../几何节点流体粒子云.md) | see-also | `docs/几何节点流体粒子云.md` |
+| `docs.geometry-node-jet-cloud` | [关联复制（Alt+D）导致同步互相污染](../pitfalls/alt-d-shared-mesh-sync.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/alt-d-shared-mesh-sync.md` |
+| `docs.geometry-node-jet-cloud` | [桥内用 to_mesh 计时测不出几何节点真实耗时](../pitfalls/bridge-gn-timing-unreliable.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/bridge-gn-timing-unreliable.md` |
+| `docs.geometry-node-jet-cloud` | [Curve 数据块没有 update() 方法](../pitfalls/curve-data-no-update.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/curve-data-no-update.md` |
+| `docs.geometry-node-jet-cloud` | [撒点云中心硬编码导致复制移动后与裁剪窗口错位](../pitfalls/gn-center-hardcoded-copy-move.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/gn-center-hardcoded-copy-move.md` |
+| `docs.geometry-node-jet-cloud` | [Blender 5.3 噪声纹理输出 socket 叫 Factor 不是 Fac](../pitfalls/gn-noise-socket-factor.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/gn-noise-socket-factor.md` |
+| `docs.geometry-node-jet-cloud` | [自包含几何节点系统改外部对象后粒子不更新](../pitfalls/gn-selfcontain-sync.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/gn-selfcontain-sync.md` |
+| `docs.geometry-node-jet-cloud` | [同名节点修改器重建后参数读到旧值](../pitfalls/node-modifier-name-residue.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/node-modifier-name-residue.md` |
+| `docs.geometry-node-jet-cloud` | [点云与 Alembic 烘焙无法加速几何节点动画](../pitfalls/static-bake-loses-animation.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/static-bake-loses-animation.md` |
 | `docs.issue-019` | [Sample Index 采 Position 输出全是同一垃圾值 —— 必须设 data_type 为 FLOAT_VECTOR](../问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md) | see-also | `docs/问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md` |
 | `docs.issue-019` | [桥内改 GN 修改器参数后同请求验证读到未刷新状态 —— 顶点数纹丝不动,误判参数是死代码](../问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md) | see-also | `docs/问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md` |
 | `docs.issue-047` | [实例 matrix 采样假象 —— ico 顶点数整除导致范围塌缩,验证必须 Realize](../问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md) | see-also | `docs/问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md` |
@@ -38,4 +46,9 @@ related: []
 | `docs.ji-qiao-su-cha` | [渐变扫过材质 · UV 方向角](../渐变扫过材质-UV方向角.md) | see-also | `docs/渐变扫过材质-UV方向角.md` |
 | `docs.ji-qiao-su-cha` | [贴面细节光：小面光 + 渐变画高光](../贴面细节光.md) | see-also | `docs/贴面细节光.md` |
 | `docs.kong-wu-ti-shou-lian-qing-li` | [中文名子串匹配不可靠](../pitfalls/chinese-name-match.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/chinese-name-match.md` |
+| `docs.pitfalls.bridge-gn-timing-unreliable` | [点云与 Alembic 烘焙无法加速几何节点动画](../pitfalls/static-bake-loses-animation.md) | see-also | `docs/pitfalls/static-bake-loses-animation.md` |
+| `docs.pitfalls.gn-selfcontain-sync` | [关联复制（Alt+D）导致同步互相污染](../pitfalls/alt-d-shared-mesh-sync.md) | see-also | `docs/pitfalls/alt-d-shared-mesh-sync.md` |
+| `docs.pitfalls.gn-selfcontain-sync` | [撒点云中心硬编码导致复制移动后与裁剪窗口错位](../pitfalls/gn-center-hardcoded-copy-move.md) | see-also | `docs/pitfalls/gn-center-hardcoded-copy-move.md` |
+| `docs.pitfalls.node-modifier-name-residue` | [桥内用 to_mesh 计时测不出几何节点真实耗时](../pitfalls/bridge-gn-timing-unreliable.md) | see-also | `docs/pitfalls/bridge-gn-timing-unreliable.md` |
+| `docs.pitfalls.node-modifier-name-residue` | [撒点云中心硬编码导致复制移动后与裁剪窗口错位](../pitfalls/gn-center-hardcoded-copy-move.md) | see-also | `docs/pitfalls/gn-center-hardcoded-copy-move.md` |
 | `docs.qu-dong-can-shu-hua-cai-zhi-wei-hu` | [依赖图未重算（读到旧值）](../pitfalls/cache-stale.md) | applies-to（反向：has-pitfall；来自 applies_to 字段） | `docs/pitfalls/cache-stale.md` |

@@ -18,7 +18,12 @@ if not (ng and part and grid):
 else:
     ident = {s.name: s.identifier for s in ng.interface.items_tree
              if s.item_type == 'SOCKET' and s.in_out == 'INPUT'}
-    mod = part.modifiers.get("粒子")
+    # 修改器名可能是「粒子」或「粒子_2」（重建时自动改名避开参数残留）
+    mod = next((m for m in part.modifiers
+                if m.type == 'NODES' and m.node_group == ng), None)
+    if not mod:
+        print("FAIL: 粒子对象上没有挂该节点组的修改器")
+        raise SystemExit
     params = {k: round(getattr(mod.properties.inputs, i).value, 3) for k, i in ident.items()
               if k != "Geometry"}
     print("PARAMS:", params)
@@ -98,6 +103,36 @@ else:
     print("J4 网格静止:", j4)
     ok &= j4
     sc.frame_set(1)
+
+    # J5 云质心 ≈ 内嵌网格中心（自包含 v2：中心必须动态）
+    attr = part.data.attributes.get("jet_role")
+    if attr:
+        roles = [d.value for d in attr.data]
+        gi = [i for i, r in enumerate(roles) if r == 1]
+        if gi and ps1:
+            gp = [part.data.vertices[i].co for i in gi]
+            gc = [sum(p[j] for p in gp) / len(gp) for j in range(3)]
+            cc = [sum(p[j] for p in ps1) / len(ps1) for j in range(3)]
+            dev = max(abs(cc[j] - gc[j]) for j in range(3))
+            j5 = dev < 0.5
+            print(f"J5 云质心 vs 内嵌网格中心: 偏差 {round(dev, 3)} "
+                  f"(云 {[round(x,2) for x in cc]} / 网格 {[round(x,2) for x in gc]}) ->", j5)
+            ok &= j5
+        # J6 内嵌网格与外部网格逐点一致（改完外部网格是否忘了同步）
+        if gi:
+            inv = part.matrix_world.inverted()
+            emb = [part.data.vertices[i].co for i in gi]
+            ext = [inv @ (grid.matrix_world @ v.co) for v in grid.data.vertices]
+            if len(emb) == len(ext):
+                d = max(max(abs(a[j] - b[j]) for j in range(3)) for a, b in zip(emb, ext))
+                j6 = d <= 1e-4
+                print(f"J6 内嵌/外部网格一致: 最大偏差 {round(d, 6)} ->", j6)
+                ok &= j6
+            else:
+                print(f"J6 内嵌/外部网格一致: 顶点数不一致 {len(emb)} vs {len(ext)} -> False")
+                ok = False
+    else:
+        print("J5/J6 跳过：没有 jet_role（旧架构）")
 
     # 还原输出连线与临时节点
     for l in list(L):

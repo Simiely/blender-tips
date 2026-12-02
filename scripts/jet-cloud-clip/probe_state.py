@@ -25,15 +25,49 @@ for nm in (GRID, CURVE, PART):
             n = len(sp.bezier_points) if sp.type == 'BEZIER' else len(sp.points)
             print(f"   spline type={sp.type} npts={n} cyclic={sp.use_cyclic_u}")
 
+# ---- 自包含状态：jet_role 分区 + 与外部网格的一致性 ----
+part = bpy.data.objects.get(PART)
+grid = bpy.data.objects.get(GRID)
+if part and part.type == 'MESH':
+    attr = part.data.attributes.get("jet_role")
+    print("\nSELF-CONTAINED: jet_role",
+          "present" if attr else "MISSING（旧架构，节点组走 ObjectInfo）")
+    if attr:
+        roles = [d.value for d in attr.data]
+        n0, n1, n2 = roles.count(0), roles.count(1), roles.count(2)
+        print(f"   role 分区: 占位={n0} 网格={n1} 曲线={n2} 总顶点={len(part.data.vertices)}")
+        if grid and n1:
+            inv = part.matrix_world.inverted()
+            emb = [part.data.vertices[i].co for i, r in enumerate(roles) if r == 1]
+            ext = [inv @ (grid.matrix_world @ v.co) for v in grid.data.vertices]
+            if len(emb) == len(ext):
+                diff = max(max(abs(a[j] - b[j]) for j in range(3)) for a, b in zip(emb, ext))
+                tag = "（已同步）" if diff <= 1e-4 else "（需同步）"
+                print(f"   内嵌网格 vs 外部网格: 逐点最大偏差 {round(diff,6)} {tag}")
+            else:
+                print(f"   顶点数不一致: 内嵌 {len(emb)} / 外部 {len(ext)} → 需要同步")
+        if n1:
+            gp = [part.data.vertices[i].co for i, r in enumerate(roles) if r == 1]
+            c = [round(sum(p[j] for p in gp) / len(gp), 3) for j in range(3)]
+            print(f"   内嵌网格中心（粒子局部）: {c}")
+
 ng = bpy.data.node_groups.get(NG)
-print("NODEGROUP:", NG, "exists" if ng else "MISSING")
+print("\nNODEGROUP:", NG, "exists" if ng else "MISSING")
 if ng:
-    print("   nodes:", len(ng.nodes))
-    itf = {s.name: s.identifier for s in ng.interface.items_tree
-           if s.item_type == 'SOCKET' and s.in_out == 'INPUT'}
-    md = bpy.data.objects[PART].modifiers.get("粒子") if PART in bpy.data.objects else None
-    if md and md.type == 'NODES':
+    print("   nodes:", len(ng.nodes), "links:", len(ng.links))
+    for nm in ("SC_Grid", "SC_Curve", "SC_CurveRestore", "CenterStat", "CloudSizeVec"):
+        print(f"   node {nm}:", "OK" if ng.nodes.get(nm) else "missing")
+    md = None
+    if part:
+        # 修改器名可能是「粒子」或「粒子_2」（重建时自动改名避开参数残留）
+        md = next((m for m in part.modifiers if m.type == 'NODES' and m.node_group == ng), None)
+    if md:
+        print("   modifier:", md.name)
+        itf = {s.name: s.identifier for s in ng.interface.items_tree
+               if s.item_type == 'SOCKET' and s.in_out == 'INPUT'}
         for k, i in itf.items():
+            if k == "Geometry":
+                continue
             try:
                 print(f"   PARAM {k} = {round(getattr(md.properties.inputs, i).value, 4)}")
             except Exception:

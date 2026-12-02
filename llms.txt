@@ -145,3 +145,11 @@
 - [文件级 operator 会卸载当前会话](./docs/pitfalls/bridge-file-operator.md) — 文件级 operator 会重置/卸载当前会话，绝不能通过桥执行。
 - [依赖图未重算（读到旧值）](./docs/pitfalls/cache-stale.md) — 改动后在同一次请求里立刻读取，拿到的还是旧值；需跨请求或强制 update 后验证。
 - [中文名子串匹配不可靠](./docs/pitfalls/chinese-name-match.md) — 中文对象名的子串匹配不可靠，endswith 会漏检；先打印名单再筛选。
+- [撒点云中心硬编码导致复制移动后与裁剪窗口错位](./docs/pitfalls/gn-center-hardcoded-copy-move.md) — 云中心与缩放中心若写成常量，改了裁剪网格形状或复制模块并移动后，云仍留在旧位置，粒子与窗口错开。
+- [自包含几何节点系统改外部对象后粒子不更新](./docs/pitfalls/gn-selfcontain-sync.md) — 把网格/曲线内嵌进粒子 mesh 后，节点组不再读外部对象；改外部网格或曲线而不做同步，粒子完全不会变化。
+- [同名节点修改器重建后参数读到旧值](./docs/pitfalls/node-modifier-name-residue.md) — 删除旧 NODES 修改器与旧节点组后，用同名新建，新组 socket 会读到旧组同 identifier 的值；Python 写入无效，只有换修改器名才能避开。
+- [点云与 Alembic 烘焙无法加速几何节点动画](./docs/pitfalls/static-bake-loses-animation.md) — 几何节点输出的点云 Cycles 不渲染、Alembic 导出为空、转 PointCloud 对象会丢动画；想靠烘焙让动画变快这条路在 Blender 5.3 走不通。
+- [Curve 数据块没有 update() 方法](./docs/pitfalls/curve-data-no-update.md) — 只有 Mesh 有 update()；对 Curve data 调用会 AttributeError，而且此前的控制点修改已经生效，需要手动回滚。
+- [关联复制（Alt+D）导致同步互相污染](./docs/pitfalls/alt-d-shared-mesh-sync.md) — Alt+D 复制出的对象共享 mesh 数据；对其中一份做几何同步会改动另一份，多套模块会互相干扰。
+- [桥内用 to_mesh 计时测不出几何节点真实耗时](./docs/pitfalls/bridge-gn-timing-unreliable.md) — 在远程 exec 里 dg.update() 后 to_mesh 取几何并计时，读到的是缓存结果（61 万点也显示 0.1ms），无法用于性能分析。
+- [Blender 5.3 噪声纹理输出 socket 叫 Factor 不是 Fac](./docs/pitfalls/gn-noise-socket-factor.md) — 按 4.x 旧名 outputs["Fac"] 取噪声值会 KeyError；5.3 里输出名是 Factor。

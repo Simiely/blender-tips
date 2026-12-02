@@ -1,5 +1,5 @@
 {
-  "docs.pitfalls.cache-stale": {
+  "docs.pitfalls.alt-d-shared-mesh-sync": {
     "exposure": 0,
     "adopted": 0,
     "incidents": 0,
@@ -11,7 +11,55 @@
     "incidents": 0,
     "false_positives": 0
   },
+  "docs.pitfalls.bridge-gn-timing-unreliable": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.cache-stale": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
   "docs.pitfalls.chinese-name-match": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.curve-data-no-update": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.gn-center-hardcoded-copy-move": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.gn-noise-socket-factor": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.gn-selfcontain-sync": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.node-modifier-name-residue": {
+    "exposure": 0,
+    "adopted": 0,
+    "incidents": 0,
+    "false_positives": 0
+  },
+  "docs.pitfalls.static-bake-loses-animation": {
     "exposure": 0,
     "adopted": 0,
     "incidents": 0,
