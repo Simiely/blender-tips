@@ -32,3 +32,5 @@ print([e.identifier for e in n.bl_rna.properties['mode'].enum_items])  # RNA 枚
   - 5.x 每个版本 GN 节点接口都可能变,**先探测后连线**,不凭记忆写 socket 名
   - 判"节点支持某操作"用 `n.bl_rna.properties['operation'].enum_items`,别用 `hasattr`(见 #049 假阳性)
   - Mix 节点连 Vector 前先 `n.data_type='VECTOR'` 并核对 `inputs["A"].bl_idname`
+
+机制与通用判据见 [[K-0057]]；本条只保留本项目的触发条件与症状。

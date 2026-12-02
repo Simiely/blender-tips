@@ -21,3 +21,5 @@ related: []
 - 根因:Blender 5.x 引入 slotted action,ActionSlot 无 fcurves,slot.handle 是 int 句柄
 - 解决:`fcu = action.fcurve_ensure_for_datablock(obj, 'location', index=0)`(index 必须关键字)
 - 预防:访问动画数据前先探测 action 结构;旧教程的 action.fcurves 在 5.x 失效
+
+机制与通用判据见 [[K-0057]]；本条只保留本项目的触发条件与症状。

@@ -43,3 +43,5 @@ L.new(setp.outputs["Geometry"], ptv.inputs["Points"])
   - 场景里有 GPencil 注释/标注时尤其危险 —— 它们不可见也会进 instances
   - 判据设计第一步先算 realize 顶点量级:`点数 × 实例顶点数`,>100 万就换点云级方案
   - 附带坑:`Points to Vertices` 输入叫 `Points` 不是 `Geometry`,输出叫 `Mesh`(5.3 实测,又见 #069)
+
+机制与通用判据见 [[K-0058]]；本条只保留本项目的触发条件与症状。

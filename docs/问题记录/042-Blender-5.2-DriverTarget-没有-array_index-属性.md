@@ -21,3 +21,5 @@ related: []
 - 根因:Blender 5.2 移除了 DriverTarget.array_index,数组分量索引并入 data_path
 - 解决:`v.targets[0].data_path = 'location[0]'`(或 `'rotation_euler[2]'` 等)
 - 预防:任何挂"读对象数组属性分量"驱动的脚本,data_path 直接带下标(详见 docs/运动网格灯光方案.md)
+
+机制与通用判据见 [[K-0057]]；本条只保留本项目的触发条件与症状。

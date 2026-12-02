@@ -29,3 +29,5 @@ related: []
   ```
   同时用 `bpy.ops.mesh.separate.get_rna_type()` 把 `type` 的枚举打出来核对(实测只有 `SELECTED / MATERIAL / LOOSE`)
 - 预防:本项目里"探测 Blender 能力"一律**读运行时 RNA**(`get_rna_type()` / `bl_rna.properties[...].enum_items`),不要凭记忆或 `hasattr`。查文档也以**官方手册原文 + 运行时自省**双向交叉验证为准(本次官方手册确认 By Material 是"按材质槽、对整网格生效、与选择无关")(详见 docs/按材质拆分为多个网格体.md、脚本 scripts/separate-by-material/)
+
+机制与通用判据见 [[K-0057]]；本条只保留本项目的触发条件与症状。
