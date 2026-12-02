@@ -77,3 +77,5 @@ print(hasattr(b, "bake_mode"))                      # False
 
 - Cycles 点云渲染提交：`projects.blender.org/blender/blender/commit/35b1e9f`
 - Blender 5.3 新增 PointCloud 对象导出支持（但仍是对象类型，不是 GN 几何）
+
+机制与通用判据见 [[K-0071]]；本条只保留本项目的触发条件与症状。

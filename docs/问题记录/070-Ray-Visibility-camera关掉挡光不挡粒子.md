@@ -31,3 +31,5 @@ print(ob.visible_camera, ob.visible_shadow, ob.visible_diffuse,
 
   - **实例继承父级开关**:给父空对象关某类光线,子实例一起隐 —— 批量隐身/恢复都走父级
   - "挡光不挡相机"也可主动利用:阴影 catcher、不可见挡光板都靠它
+
+机制与通用判据见 [[K-0069]]；本条只保留本项目的触发条件与症状。
