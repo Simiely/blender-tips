@@ -35,6 +35,7 @@ related: []
 | [分体翻页牌驱动翻页系统(Split-flap)](../分体翻页牌驱动翻页系统.md) | note | active | @simiely | normal | `docs/分体翻页牌驱动翻页系统.md` |
 | [覆盖区框选批量删除对象（俯视 Z 轴）](../覆盖区框选批量删除对象.md) | note | active | @simiely | normal | `docs/覆盖区框选批量删除对象.md` |
 | [几何节点泡泡发射系统（发射口喷射 + 圆形范围约束 + 出生门控 + 消散 + 慢速倍率）](../几何节点泡泡发射系统.md) | note | active | @simiely | normal | `docs/几何节点泡泡发射系统.md` |
+| [几何节点流体粒子云（大云循环平移 + 固定网格裁剪 + 边界噪波 + 曲线流动）](../几何节点流体粒子云.md) | note | active | @simiely | normal | `docs/几何节点流体粒子云.md` |
 | [滚筒斜纹材质](../滚筒斜纹材质.md) | note | active | @simiely | normal | `docs/滚筒斜纹材质.md` |
 | [合成器后期辉光(Glare)](../合成器后期辉光-Glare.md) | note | active | @simiely | normal | `docs/合成器后期辉光-Glare.md` |
 | [集合内对象数据独立化 · Blender 5.2](../集合内对象数据独立化.md) | note | active | @simiely | normal | `docs/集合内对象数据独立化.md` |
@@ -146,6 +147,13 @@ related: []
 | [验证器判据用了「绝对值 / 全场景口径」⇒ 必然误报或串扰(两个同源实例)](../问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md) | note | active | @simiely | normal | `docs/问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md` |
 | [改名一个参数,却把 7 盏灯的驱动改成了「静默失效」(漏扫 `data.node_tree` 层)](../问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md) | note | active | @simiely | normal | `docs/问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md` |
 | [连续下雪(几何节点)想做到真实雪速 + 贴地循环 + 无半空消失](../问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md) | note | active | @simiely | normal | `docs/问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md` |
+| [Sample Index 采 Position 输出全是同一垃圾值 —— 必须设 data_type 为 FLOAT_VECTOR](../问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md) | note | active | @simiely | normal | `docs/问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md` |
+| [实例 matrix 采样假象 —— ico 顶点数整除导致范围塌缩,验证必须 Realize](../问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md) | note | active | @simiely | normal | `docs/问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md` |
+| [桥内改 GN 修改器参数后同请求验证读到未刷新状态 —— 顶点数纹丝不动,误判参数是死代码](../问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md) | note | active | @simiely | normal | `docs/问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md` |
+| [Blender 5.3 GN 节点 API 探测三坑 —— Mesh Cube 的 Size 是向量 / Proximity 输入名变了 / VectorMath 无 LERP 且 Mix 有多套同名 socket](../问题记录/069-Blender-5.3-GN节点API探测三坑.md) | note | active | @simiely | normal | `docs/问题记录/069-Blender-5.3-GN节点API探测三坑.md` |
+| [平面挡灯光却不挡粒子 —— Ray Visibility 按光线类型独立开关,camera 关了照样投影](../问题记录/070-Ray-Visibility-camera关掉挡光不挡粒子.md) | note | active | @simiely | normal | `docs/问题记录/070-Ray-Visibility-camera关掉挡光不挡粒子.md` |
+| [RandomValue 不接 Index 作 ID 会退化 —— 多路随机还必须各给独立偏移](../问题记录/071-RandomValue必须显式接Index作ID.md) | note | active | @simiely | normal | `docs/问题记录/071-RandomValue必须显式接Index作ID.md` |
+| [桥内验证大 GN 系统 Blender 直接崩溃(ACCESS_VIOLATION) —— 禁迭代 object_instances、禁 realize 巨量实例,核验降维到点云级](../问题记录/072-桥内验证大GN系统Blender直接崩溃.md) | note | active | @simiely | normal | `docs/问题记录/072-桥内验证大GN系统Blender直接崩溃.md` |
 
 ## Pitfalls
 
@@ -173,6 +181,7 @@ related: []
 | `docs.fen-ti-fan-ye-pai-qu-dong-fan-ye-xi-tong` | [分体翻页牌驱动翻页系统(Split-flap)](../分体翻页牌驱动翻页系统.md) | how-to | note | active |
 | `docs.fu-gai-qu-kuang-xuan-pi-liang-shan-chu-dui-xiang` | [覆盖区框选批量删除对象（俯视 Z 轴）](../覆盖区框选批量删除对象.md) | how-to | note | active |
 | `docs.geometry-node-bubble-emitter` | [几何节点泡泡发射系统（发射口喷射 + 圆形范围约束 + 出生门控 + 消散 + 慢速倍率）](../几何节点泡泡发射系统.md) | how-to | note | active |
+| `docs.geometry-node-jet-cloud` | [几何节点流体粒子云（大云循环平移 + 固定网格裁剪 + 边界噪波 + 曲线流动）](../几何节点流体粒子云.md) | how-to | note | active |
 | `docs.gun-tong-xie-wen-cai-zhi` | [滚筒斜纹材质](../滚筒斜纹材质.md) | how-to | note | active |
 | `docs.he-cheng-qi-hou-qi-hui-guang-glare` | [合成器后期辉光(Glare)](../合成器后期辉光-Glare.md) | how-to | note | active |
 | `docs.issue-001` | [两端分叉后版本号/主题号撞车,入库前如何统一](../问题记录/001-两端分叉后版本号-主题号撞车-入库前如何统一.md) | explanation | note | active |
@@ -240,6 +249,13 @@ related: []
 | `docs.issue-063` | [验证器判据用了「绝对值 / 全场景口径」⇒ 必然误报或串扰(两个同源实例)](../问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md) | explanation | note | active |
 | `docs.issue-064` | [改名一个参数,却把 7 盏灯的驱动改成了「静默失效」(漏扫 `data.node_tree` 层)](../问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md) | explanation | note | active |
 | `docs.issue-065` | [连续下雪(几何节点)想做到真实雪速 + 贴地循环 + 无半空消失](../问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md) | explanation | note | active |
+| `docs.issue-066` | [Sample Index 采 Position 输出全是同一垃圾值 —— 必须设 data_type 为 FLOAT_VECTOR](../问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md) | explanation | note | active |
+| `docs.issue-067` | [实例 matrix 采样假象 —— ico 顶点数整除导致范围塌缩,验证必须 Realize](../问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md) | explanation | note | active |
+| `docs.issue-068` | [桥内改 GN 修改器参数后同请求验证读到未刷新状态 —— 顶点数纹丝不动,误判参数是死代码](../问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md) | explanation | note | active |
+| `docs.issue-069` | [Blender 5.3 GN 节点 API 探测三坑 —— Mesh Cube 的 Size 是向量 / Proximity 输入名变了 / VectorMath 无 LERP 且 Mix 有多套同名 socket](../问题记录/069-Blender-5.3-GN节点API探测三坑.md) | explanation | note | active |
+| `docs.issue-070` | [平面挡灯光却不挡粒子 —— Ray Visibility 按光线类型独立开关,camera 关了照样投影](../问题记录/070-Ray-Visibility-camera关掉挡光不挡粒子.md) | explanation | note | active |
+| `docs.issue-071` | [RandomValue 不接 Index 作 ID 会退化 —— 多路随机还必须各给独立偏移](../问题记录/071-RandomValue必须显式接Index作ID.md) | explanation | note | active |
+| `docs.issue-072` | [桥内验证大 GN 系统 Blender 直接崩溃(ACCESS_VIOLATION) —— 禁迭代 object_instances、禁 realize 巨量实例,核验降维到点云级](../问题记录/072-桥内验证大GN系统Blender直接崩溃.md) | explanation | note | active |
 | `docs.ji-he-nei-dui-xiang-shu-ju-du-li-hua` | [集合内对象数据独立化 · Blender 5.2](../集合内对象数据独立化.md) | how-to | note | active |
 | `docs.ji-qiao-su-cha` | [Blender 技巧速查手册](../技巧速查.md) | reference | index | active |
 | `docs.jian-bian-fa-guang-gun-dong-cai-zhi` | [渐变发光滚动材质 · Blender 5.2](../渐变发光滚动材质.md) | how-to | note | active |

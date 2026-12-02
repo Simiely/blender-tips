@@ -1,5 +1,13 @@
 # CHANGELOG.md
 
+## v1.47.0 · 2026-12-02（新增几何节点流体粒子云 · 大云循环平移+网格裁剪）
+
+- **新增技巧 #62 `几何节点流体粒子云`**：大体积撒点（云远大于裁剪网格）→ 整块云沿贝塞尔曲线循环平移（`Offset=frac(时间/周期)`，窗口内密度恒定）→ 固定网格作裁剪体（Geometry Proximity 距离决定缩放，太远缩到 0）→ 边缘距离场加噪波扰动（强度/缩放可调）→ 低频噪波团块让流动可见 → 自发光金橙粒子；11 项参数全暴露在修改器面板，实战收敛值作推荐默认。三件套：`docs/几何节点流体粒子云.md` / `scripts/jet-cloud-clip/` / `skills/blender-gn-jet-cloud-clip/`
+- **问题记录 +7（066–072）**：Sample Index 采 Position 必须 `data_type='FLOAT_VECTOR'`（★★★）、实例 matrix 采样假象（ico 顶点整除）、桥内改 GN 参数后同请求验证读旧值、5.3 GN API 探测三坑、Ray Visibility camera 关掉挡光不挡粒子、RandomValue 必须显式接 Index 作 ID、**桥内验证大 GN 系统崩溃（ACCESS_VIOLATION）—— 禁迭代 object_instances、核验降维到点云级**
+- **Skill `blender-gn-jet-cloud-clip`**（桥通道，引用 blender-bridge-ops）：铁律/适用/作业流程/安全闸/绝对不能干/点云级核验判据/实测基线七段式；脚本引用 `../scripts/jet-cloud-clip/`（probe_state / probe_gn_api / bl.py / build / verify）
+- **核心架构结论**：整块云平移+固定窗口裁剪（无限滚动范式）优于"每个粒子各自沿程流动"——后者窗口密度守不住；与 #065 连续下雪的"单点各自循环"互为参照
+- **验收**：`verify_jet_cloud.py` 点云级核验 4 项 PASS（云范围/窗口占比 17.5%/质心位移 −0.048/网格静止）；`REPO CHECK` PASS（125 页 ERROR=0 WARN=0）、`GENERATE CHECK` PASS；AGENTS/llms.txt/_generated 由 repo-kit 2.10.0 重建
+
 ## v1.46.0 · 2026-12-01（新增双扫光控制 Skill）
 
 - **新增 `blender-sweep-light-control`**：两个球心空对象各带一盏面光，旋转空对象 Z 产生上/下扫光；把起步帧、结束帧、上下各自的起止角、变亮/变暗帧数、峰值亮度共 10 项做成 `扫光控制` 控制器参数。

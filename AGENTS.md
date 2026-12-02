@@ -82,6 +82,6 @@
 
 ## 当前规模
 
-- 页面：117（critical=0）
-- 按 type：explanation=66, how-to=49, reference=2
+- 页面：125（critical=0）
+- 按 type：explanation=73, how-to=50, reference=2
 - 词表版本：2.9.1

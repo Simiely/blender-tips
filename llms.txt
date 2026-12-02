@@ -24,6 +24,7 @@
 - [分体翻页牌驱动翻页系统(Split-flap)](./docs/分体翻页牌驱动翻页系统.md) — 一个翻页牌模型,每张卡是独立的长方体网格(8cm 宽 × 12cm 高 × 1cm 厚),轴心在卡的左下角, 原本全部挂在牌子 Empty…
 - [覆盖区框选批量删除对象（俯视 Z 轴）](./docs/覆盖区框选批量删除对象.md) — 导入型工程对象数爆炸（本案例 320,474 个），只想保留某个区域、把其余清掉。
 - [几何节点泡泡发射系统（发射口喷射 + 圆形范围约束 + 出生门控 + 消散 + 慢速倍率）](./docs/几何节点泡泡发射系统.md) — 用几何节点从空对象发射大量球体泡泡，以范围网格的圆形边界为目标分布，加入出生帧门控、淡入淡出、下落随机消散和整体慢速倍率。
+- [几何节点流体粒子云（大云循环平移 + 固定网格裁剪 + 边界噪波 + 曲线流动）](./docs/几何节点流体粒子云.md) — 用几何节点做『体积远大于窗口』的流体粒子云：整块云沿曲线循环平移，固定网格作裁剪体，Proximity 距离加噪波扰动控制边缘缩放，团块纹理让流动可见。
 - [滚筒斜纹材质](./docs/滚筒斜纹材质.md) — 🔎 搜索关键词：滚筒 · 滚筒斜纹 · 竖条旋转 · 螺旋上升 · 圆柱条纹 · 理发店滚筒· 条纹材质 · rolling drum ·…
 - [合成器后期辉光(Glare)](./docs/合成器后期辉光-Glare.md) — ⚠️ 本主题存在的第一个理由:仓库里旧配方在 5.x 已经失效。
 - [集合内对象数据独立化 · Blender 5.2](./docs/集合内对象数据独立化.md) — 把集合内「共享数据块」的对象转成每个对象持有独立数据,解决链接复制(linked duplicate)导致的"复制出去改一个、全跟着变"问题…
@@ -61,7 +62,7 @@
 ### reference
 
 - [Blender 技巧速查手册](./docs/技巧速查.md) — 记录日常踩坑与可复用技巧,按主题索引,方便日后查阅。更新:2026-11-12(新增 #56 发光遮罩选轴;本表 51–53 见 README 索引)
-- [问题记录索引（一坑一篇）](./docs/问题记录/索引.md) — 按编号索引仓库内 65 条 Blender 实战问题记录，每条独立成篇。
+- [问题记录索引（一坑一篇）](./docs/问题记录/索引.md) — 按编号索引仓库内 72 条 Blender 实战问题记录，每条独立成篇。
 
 ### explanation
 
@@ -131,6 +132,13 @@
 - [验证器判据用了「绝对值 / 全场景口径」⇒ 必然误报或串扰(两个同源实例)](./docs/问题记录/063-验证器判据用了「绝对值-全场景口径」⇒-必然误报或串扰-两个同源实例.md) — 验证器第 11 节两条判据都错在**口径**上 —— ①"存在 `users=0` 的 mesh 就 ❌"是**绝对判据**,
 - [改名一个参数,却把 7 盏灯的驱动改成了「静默失效」(漏扫 `data.node_tree` 层)](./docs/问题记录/064-改名一个参数-却把-7-盏灯的驱动改成了「静默失效」-漏扫-data.node_tree-层.md) — 查"谁在读这个自定义属性"时只扫了对象/数据块/材质,漏掉了**灯光数据块自带的节点树**
 - [连续下雪(几何节点)想做到真实雪速 + 贴地循环 + 无半空消失](./docs/问题记录/065-连续下雪-几何节点-想做到真实雪速-+-贴地循环-+-无半空消失.md) — `SceneTime → ×1/CYCLE → +随机相位 → FLOORED_MODULO 1 → prog`,位置 `GROUND+(1-prog)*FALL_SPAN`;触地取模回卷,放弃"真物理自由落体"与"贴地淡出"。
+- [Sample Index 采 Position 输出全是同一垃圾值 —— 必须设 data_type 为 FLOAT_VECTOR](./docs/问题记录/066-Sample-Index-采Position必须设data_type为FLOAT_VECTOR.md) — GeometryNodeSampleIndex 默认 data_type=FLOAT,采 Position(向量场)时被截断成垃圾标量,连线全对也白搭;建节点后必须先 s.data_type='FLOAT_VECTOR' 再连线。
+- [实例 matrix 采样假象 —— ico 顶点数整除导致范围塌缩,验证必须 Realize](./docs/问题记录/067-实例matrix采样假象-ico顶点整除导致范围塌缩.md) — 用 dg.object_instances 读实例位置验证 GN 分布,采样步长是 ico 球顶点数(12)整数倍时只采到每个实例同一相对顶点,x/y/z 范围完全相同;结论必须 Realize Instances 后读真实 mesh。
+- [桥内改 GN 修改器参数后同请求验证读到未刷新状态 —— 顶点数纹丝不动,误判参数是死代码](./docs/问题记录/068-桥内改GN修改器参数后同请求验证读到未刷新状态.md) — 同一 exec 里改 modifier.properties.inputs 的 GN 参数再立即 evaluate,几何完全不变,误判『参数没接上』;GN 修改器参数比 #019 的关键帧更顽固,update() 也未必刷新,必须分两次请求。
+- [Blender 5.3 GN 节点 API 探测三坑 —— Mesh Cube 的 Size 是向量 / Proximity 输入名变了 / VectorMath 无 LERP 且 Mix 有多套同名 socket](./docs/问题记录/069-Blender-5.3-GN节点API探测三坑.md) — 5.3 建节点照旧名连线连报 KeyError:Mesh Cube 只有 Size 向量输入;Proximity 输入叫 Geometry/Sample Position 且 target_element 是 RNA 属性;VectorMath 无 LERP,ShaderNodeMix 的 inputs['A'] 可能拿到 float 版。
+- [平面挡灯光却不挡粒子 —— Ray Visibility 按光线类型独立开关,camera 关了照样投影](./docs/问题记录/070-Ray-Visibility-camera关掉挡光不挡粒子.md) — Cycles 对象可见性按 Camera/Shadow/Diffuse… 七类光线独立控制;visible_camera=False 的平面对相机隐身(visible_shadow=True 照样挡光投影),相机光线直接穿过它打到后面粒子。
+- [RandomValue 不接 Index 作 ID 会退化 —— 多路随机还必须各给独立偏移](./docs/问题记录/071-RandomValue必须显式接Index作ID.md) — FunctionNodeRandomValue 不显式接 Index 作 ID 时,随机值退化为同值或与坐标相关;同一粒子要取多路独立随机(u/v/w),必须 Index+各自整数偏移作 ID、共用外部种子,否则三路随机完全相关,分布塌成对角线。
+- [桥内验证大 GN 系统 Blender 直接崩溃(ACCESS_VIOLATION) —— 禁迭代 object_instances、禁 realize 巨量实例,核验降维到点云级](./docs/问题记录/072-桥内验证大GN系统Blender直接崩溃.md) — GN 大体积撒点系统(2200 万 realize 顶点级)在桥内验证时 Blender 崩溃:迭代 dg.object_instances 读实例向量属性撞上 GPencil 注释失效指针,栈在 AnnotationStrokePoint_co_get;realize 巨量实例+to_mesh 另超桥 120s。核验降维到 Points to Vertices 点云级(20 万点毫秒级),判据等价。
 
 ## Pitfalls
 
