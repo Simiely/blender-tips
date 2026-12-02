@@ -80,6 +80,7 @@
 | 59 | 灯光链接排除物件：receiver 不是 blocker | [速查](docs/技巧速查.md) |
 | 60 | 几何节点泡泡发射系统 | [速查](docs/技巧速查.md) |
 | 61 | 参数化弹出门与角色控制系统 | [速查](docs/技巧速查.md) |
+| 62 | 几何节点流体粒子云·大云循环平移+网格裁剪 | [文档](docs/几何节点流体粒子云.md) / [脚本](scripts/jet-cloud-clip/) / [Skill](skills/blender-gn-jet-cloud-clip/) |
 
 ## Agent Skills（给 AI 助手用的作业规范）
 
