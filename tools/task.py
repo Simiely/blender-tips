@@ -462,11 +462,36 @@ def cmd_doctor(args) -> int:
     return 0
 
 
+def workspace_projects(workspace: Path) -> list[Path]:
+    """workspace 一级目录 + workspace.json 的 code_root 一级目录。"""
+    projects = [p for p in sorted(workspace.iterdir())
+                if p.is_dir() and not p.name.startswith(".") and ".backup-" not in p.name]
+    config = workspace / "workspace.json"
+    config_root = workspace
+    if not config.exists():
+        config = workspace.parent / "workspace.json"
+        config_root = workspace.parent
+    code_root = ""
+    if config.exists():
+        try:
+            code_root = str(json.loads(config.read_text(encoding="utf-8")).get("code_root") or "")
+        except (OSError, json.JSONDecodeError):
+            code_root = ""
+    if code_root:
+        root = Path(code_root)
+        if not root.is_absolute():
+            root = config_root / root
+        if root.is_dir():
+            projects += [p for p in sorted(root.iterdir())
+                         if p.is_dir() and not p.name.startswith(".") and ".backup-" not in p.name]
+    return projects
+
+
 def cmd_index(args) -> int:
     workspace = Path(args.workspace).resolve()
-    records = []
-    for project in sorted(workspace.iterdir()):
-        if not project.is_dir() or project.name.startswith("."):
+    records = [("跨项目", task) for task in load_tasks(workspace)]
+    for project in workspace_projects(workspace):
+        if project == workspace / "tasks":
             continue
         for task in load_tasks(project):
             records.append((project.name, task))
